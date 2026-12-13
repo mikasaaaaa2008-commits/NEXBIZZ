@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#080a0f"/>
+  <circle cx="400" cy="300" r="240" fill="#334155" opacity="0.22"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#0e121a" stroke="#e2e8f0" stroke-opacity="0.14"/>
+  <text x="84" y="102" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">JARVIS AI ASSISTANT</text>
+  <text x="84" y="144" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">Voice &amp; Silver Particle Intelligence</text>
+  <circle cx="400" cy="336" r="126" fill="none" stroke="#cbd5e1" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="6 10"/>
+  <circle cx="400" cy="336" r="96" fill="none" stroke="#e2e8f0" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="400" cy="336" r="64" fill="#1e293b" fill-opacity="0.65" stroke="#f8fafc" stroke-opacity="0.3"/>
+  <text x="400" y="352" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="44" font-weight="700">J</text>
+  <text x="400" y="512" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="16">"Summarize pending payments &amp; open Smart Khata"</text>
+</svg>

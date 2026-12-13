@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#080a0f"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#10151d" stroke="#cbd5e1" stroke-opacity="0.14"/>
+  <text x="84" y="102" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">CUSTOMER INSIGHTS &amp; LOYALTY</text>
+  <text x="84" y="144" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">Retention, Cohorts &amp; Tiers</text>
+  <rect x="84" y="196" width="142" height="270" rx="14" fill="#1b2330"/>
+  <rect x="246" y="248" width="142" height="218" rx="14" fill="#232e3f"/>
+  <rect x="408" y="294" width="142" height="172" rx="14" fill="#2c3a4f"/>
+  <rect x="570" y="340" width="142" height="126" rx="14" fill="#3a4c66"/>
+  <text x="155" y="498" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="16">Platinum</text>
+  <text x="317" y="498" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="16">Gold</text>
+  <text x="479" y="498" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="16">Silver</text>
+  <text x="641" y="498" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="16">Bronze</text>
+</svg>

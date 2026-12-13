@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#080b10"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#11151e" stroke="#e2e8f0" stroke-opacity="0.14"/>
+  <text x="84" y="102" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">SMART INVOICES &amp; REPORTS</text>
+  <text x="84" y="144" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">GST Invoices, PDF &amp; Excel Exports</text>
+  <rect x="84" y="188" width="632" height="314" rx="16" fill="#151a24" stroke="#cbd5e1" stroke-opacity="0.12"/>
+  <text x="114" y="232" fill="#e2e8f0" font-family="monospace" font-size="18">INV-SCB-2026-089 · TAX INVOICE</text>
+  <line x1="114" y1="256" x2="684" y2="256" stroke="#cbd5e1" stroke-opacity="0.15"/>
+  <text x="114" y="298" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18">Festive Assorted Gift Hamper x 5</text>
+  <text x="604" y="298" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="18">₹7,250</text>
+  <text x="114" y="342" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17">GST (5%) + Festive Discount (-₹360)</text>
+  <text x="604" y="342" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="17">-₹15.50</text>
+  <line x1="114" y1="380" x2="684" y2="380" stroke="#cbd5e1" stroke-opacity="0.15"/>
+  <text x="114" y="432" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="24" font-weight="600">Total Payable</text>
+  <text x="580" y="432" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="24" font-weight="600">₹7,234.50</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3a2f2a"/>
+      <stop offset="100%" stop-color="#0b0d12"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <ellipse cx="400" cy="430" rx="190" ry="38" fill="#1f1b18"/>
+  <rect x="240" y="250" width="320" height="165" rx="26" fill="#2d201c" stroke="#d4b499" stroke-opacity="0.35"/>
+  <path d="M240 285 Q280 325 320 285 Q360 320 400 285 Q440 325 480 285 Q520 320 560 285 L560 265 Q560 245 535 245 L265 245 Q240 245 240 265 Z" fill="#462e26"/>
+  <circle cx="370" cy="225" r="24" fill="#5c3d32"/>
+  <circle cx="420" cy="222" r="20" fill="#7c5344"/>
+  <circle cx="395" cy="202" r="14" fill="#d4b499"/>
+  <text x="400" y="510" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="24" font-weight="600">Belgian Dark Chocolate Truffle Cake</text>
+  <text x="400" y="544" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Sweet Crumbs Bakery · ₹1,650</text>
+</svg>

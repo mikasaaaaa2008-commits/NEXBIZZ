@@ -1,0 +1,417 @@
+// NEXBIZ Database Schema (SQLite for zero-config local dev; PostgreSQL-ready for Vercel)
+// To deploy with PostgreSQL/Supabase/Neon, update `provider = "postgresql"` and set DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String?
+  name          String
+  role          String   @default("OWNER") // OWNER | STAFF
+  avatarUrl     String?
+  phone         String?
+  preferredLang String   @default("en") // en | hi | dg
+  authProvider  String   @default("credentials")
+  isDemo        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  businesses         Business[]
+  sessions           Session[]
+  passwordResetToken PasswordResetToken[]
+  academyProgress    AcademyProgress[]
+  jarvisChats        JarvisConversation[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  businessId String
+  rememberMe Boolean  @default(false)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([businessId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Business {
+  id                String   @id @default(cuid())
+  ownerId           String
+  name              String
+  slug              String   @unique
+  category          String   @default("Retail & Local Commerce")
+  tagline           String   @default("Smart operations powered by NEXBIZ")
+  description       String   @default("")
+  email             String   @default("")
+  phone             String   @default("")
+  address           String   @default("")
+  city              String   @default("")
+  state             String   @default("")
+  gstin             String   @default("")
+  logoUrl           String?
+  currency          String   @default("INR")
+  isDemo            Boolean  @default(false)
+  plan              String   @default("FREE") // FREE | PRO
+  themeSettings     String   @default("{}")
+  notificationPrefs String   @default("{}")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  owner              User                 @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  sessions           Session[]
+  products           Product[]
+  inventoryMovements InventoryMovement[]
+  customers          Customer[]
+  orders             Order[]
+  khataEntries       KhataEntry[]
+  invoices           Invoice[]
+  trialProducts      TrialProduct[]
+  campaignDrafts     CampaignDraft[]
+  competitorInsights CompetitorInsight[]
+  loyaltyRewards     LoyaltyReward[]
+  reminders          Reminder[]
+  communityPosts     CommunityPost[]
+  notifications      Notification[]
+  jarvisChats        JarvisConversation[]
+
+  @@index([ownerId])
+}
+
+model Product {
+  id                String   @id @default(cuid())
+  businessId        String
+  name              String
+  sku               String   @default("")
+  category          String   @default("General")
+  description       String   @default("")
+  price             Float
+  costPrice         Float    @default(0)
+  discountPercent   Float    @default(0)
+  stock             Int      @default(0)
+  lowStockThreshold Int      @default(5)
+  unit              String   @default("pcs")
+  imageUrl          String?
+  isAvailable       Boolean  @default(true)
+  supplierName      String   @default("")
+  supplierContact   String   @default("")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  business  Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  movements InventoryMovement[]
+  orderItems OrderItem[]
+
+  @@index([businessId])
+}
+
+model InventoryMovement {
+  id         String   @id @default(cuid())
+  businessId String
+  productId  String
+  type       String   // STOCK_IN | STOCK_OUT | SALE | ADJUSTMENT
+  quantity   Int
+  unitCost   Float    @default(0)
+  supplier   String   @default("")
+  note       String   @default("")
+  createdAt  DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([productId])
+}
+
+model Customer {
+  id               String    @id @default(cuid())
+  businessId       String
+  name             String
+  email            String    @default("")
+  phone            String    @default("")
+  city             String    @default("")
+  notes            String    @default("")
+  loyaltyPoints    Int       @default(0)
+  loyaltyTier      String    @default("BRONZE") // BRONZE | SILVER | GOLD | PLATINUM
+  marketingConsent Boolean   @default(false)
+  lastPurchaseAt   DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  business     Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  orders       Order[]
+  khataEntries KhataEntry[]
+
+  @@index([businessId])
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  businessId     String
+  orderNumber    String
+  customerId     String?
+  customerName   String
+  customerPhone  String   @default("")
+  customerEmail  String   @default("")
+  source         String   @default("MANUAL") // STOREFRONT | MANUAL | INVOICE
+  status         String   @default("PENDING") // ENQUIRY | PENDING | CONFIRMED | COMPLETED | CANCELLED
+  paymentStatus  String   @default("UNPAID") // UNPAID | PARTIAL | PAID
+  subtotal       Float
+  discountAmount Float    @default(0)
+  taxAmount      Float    @default(0)
+  total          Float
+  notes          String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  business Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items    OrderItem[]
+
+  @@index([businessId])
+  @@index([customerId])
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  productId   String?
+  productName String
+  quantity    Int
+  unitPrice   Float
+  total       Float
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model KhataEntry {
+  id          String    @id @default(cuid())
+  businessId  String
+  type        String    // INCOME | EXPENSE | RECEIVABLE | PAYABLE
+  partyType   String    @default("GENERAL") // CUSTOMER | SUPPLIER | GENERAL
+  partyName   String
+  customerId  String?
+  category    String    @default("Sales")
+  amount      Float
+  status      String    @default("SETTLED") // SETTLED | PENDING | OVERDUE
+  paymentMode String    @default("UPI") // CASH | UPI | BANK | CARD
+  dueDate     DateTime?
+  occurredAt  DateTime  @default(now())
+  notes       String    @default("")
+  createdAt   DateTime  @default(now())
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([businessId])
+  @@index([occurredAt])
+}
+
+model Invoice {
+  id             String    @id @default(cuid())
+  businessId     String
+  invoiceNumber  String
+  docType        String    @default("INVOICE") // INVOICE | RECEIPT | QUOTATION | PURCHASE
+  partyName      String
+  partyEmail     String    @default("")
+  partyPhone     String    @default("")
+  partyAddress   String    @default("")
+  issueDate      DateTime  @default(now())
+  dueDate        DateTime?
+  itemsJson      String    // JSON array of { name, qty, price }
+  subtotal       Float
+  taxRate        Float     @default(0)
+  taxAmount      Float     @default(0)
+  discountAmount Float     @default(0)
+  total          Float
+  paymentStatus  String    @default("PENDING") // PAID | PENDING | PARTIAL | DRAFT
+  notes          String    @default("")
+  createdAt      DateTime  @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model TrialProduct {
+  id               String   @id @default(cuid())
+  businessId       String
+  name             String
+  category         String   @default("New Launch")
+  description      String   @default("")
+  trialQuantity    Int      @default(20)
+  trialPrice       Float
+  durationDays     Int      @default(14)
+  status           String   @default("ACTIVE") // ACTIVE | COMPLETED | LAUNCHED | ARCHIVED
+  enquiriesCount   Int      @default(0)
+  trialOrdersCount Int      @default(0)
+  avgRating        Float    @default(0)
+  feedbackJson     String   @default("[]")
+  startedAt        DateTime @default(now())
+  createdAt        DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model CampaignDraft {
+  id             String    @id @default(cuid())
+  businessId     String
+  title          String
+  channel        String    @default("INSTAGRAM")
+  festival       String    @default("")
+  headline       String
+  caption        String
+  bannerTheme    String    @default("graphite")
+  targetAudience String    @default("")
+  budget         Float     @default(0)
+  scheduledDate  DateTime?
+  status         String    @default("DRAFT") // DRAFT | SCHEDULED_LOCAL
+  createdAt      DateTime  @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model CompetitorInsight {
+  id              String   @id @default(cuid())
+  businessId      String
+  competitorName  String
+  category        String
+  productName     String
+  publicPrice     Float
+  promotionNote   String   @default("")
+  positioning     String   @default("Mid-market")
+  sourceUrl       String   @default("")
+  observedAt      DateTime @default(now())
+  opportunityNote String   @default("")
+  createdAt       DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model LoyaltyReward {
+  id               String   @id @default(cuid())
+  businessId       String
+  title            String
+  pointsCost       Int
+  description      String   @default("")
+  isActive         Boolean  @default(true)
+  redemptionsCount Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model Reminder {
+  id         String    @id @default(cuid())
+  businessId String
+  title      String
+  category   String    @default("General")
+  dueDate    DateTime?
+  isDone     Boolean   @default(false)
+  createdBy  String    @default("USER") // USER | JARVIS
+  createdAt  DateTime  @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model CommunityPost {
+  id               String   @id @default(cuid())
+  businessId       String
+  authorName       String
+  businessName     String
+  businessCategory String
+  type             String   @default("DISCUSSION") // SHOWCASE | DISCUSSION | SUCCESS_STORY | RESOURCE
+  title            String
+  content          String
+  likesCount       Int      @default(0)
+  reportedCount    Int      @default(0)
+  isHidden         Boolean  @default(false)
+  commentsJson     String   @default("[]")
+  createdAt        DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model AcademyProgress {
+  id         String   @id @default(cuid())
+  businessId String
+  userId     String
+  moduleSlug String
+  completed  Boolean  @default(false)
+  quizScore  Int      @default(0)
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleSlug])
+  @@index([businessId])
+}
+
+model JarvisConversation {
+  id           String   @id @default(cuid())
+  businessId   String
+  userId       String
+  title        String   @default("Jarvis Session")
+  messagesJson String   @default("[]")
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([userId])
+}
+
+model Notification {
+  id         String   @id @default(cuid())
+  businessId String
+  title      String
+  body       String
+  type       String   @default("INFO")
+  isRead     Boolean  @default(false)
+  link       String   @default("/app")
+  createdAt  DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}

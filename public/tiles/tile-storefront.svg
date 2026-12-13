@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#080a0f"/>
+  <circle cx="620" cy="480" r="240" fill="#23324a" opacity="0.28"/>
+  <rect x="44" y="44" width="712" height="512" rx="24" fill="#10141c" stroke="#e2e8f0" stroke-opacity="0.14"/>
+  <text x="82" y="100" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">DIGITAL STOREFRONT</text>
+  <text x="82" y="142" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">Shareable Online Catalog</text>
+  <rect x="82" y="182" width="196" height="314" rx="18" fill="#161c26" stroke="#e2e8f0" stroke-opacity="0.1"/>
+  <rect x="98" y="198" width="164" height="148" rx="12" fill="#1e2736"/>
+  <circle cx="180" cy="272" r="42" fill="#94a3b8" fill-opacity="0.28"/>
+  <text x="98" y="382" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Sourdough Loaf</text>
+  <text x="98" y="414" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">In Stock · 22 loaves</text>
+  <text x="98" y="462" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="22" font-weight="600">₹380</text>
+  <rect x="302" y="182" width="196" height="314" rx="18" fill="#161c26" stroke="#e2e8f0" stroke-opacity="0.1"/>
+  <rect x="318" y="198" width="164" height="148" rx="12" fill="#1e2736"/>
+  <circle cx="400" cy="272" r="42" fill="#cbd5e1" fill-opacity="0.22"/>
+  <text x="318" y="382" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Truffle Cake</text>
+  <text x="318" y="414" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">54% Dark Belgian</text>
+  <text x="318" y="462" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="22" font-weight="600">₹1,650</text>
+  <rect x="522" y="182" width="196" height="314" rx="18" fill="#161c26" stroke="#e2e8f0" stroke-opacity="0.1"/>
+  <rect x="538" y="198" width="164" height="148" rx="12" fill="#1e2736"/>
+  <circle cx="620" cy="272" r="42" fill="#64748b" fill-opacity="0.3"/>
+  <text x="538" y="382" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Festive Hamper</text>
+  <text x="538" y="414" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="15">2 remaining</text>
+  <text x="538" y="462" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="22" font-weight="600">₹1,450</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#090b10"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#10151e" stroke="#e2e8f0" stroke-opacity="0.14"/>
+  <text x="84" y="102" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">PRODUCT TRIAL LAB</text>
+  <text x="84" y="144" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">Validate Before Full Launch</text>
+  <rect x="84" y="196" width="632" height="168" rx="18" fill="#171d28" stroke="#cbd5e1" stroke-opacity="0.14"/>
+  <text x="114" y="246" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="24" font-weight="600">Saffron Pistachio Tres Leches Jar</text>
+  <text x="114" y="286" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Batch: 25 jars · Trial Price: ₹320 · Rating: 4.8 / 5.0</text>
+  <text x="114" y="324" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="16">Isolated from confirmed sales ledger</text>
+  <rect x="84" y="390" width="300" height="106" rx="16" fill="#141922" stroke="#cbd5e1" stroke-opacity="0.1"/>
+  <text x="112" y="434" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">Trial Enquiries</text>
+  <text x="112" y="472" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="28" font-weight="600">19</text>
+  <rect x="416" y="390" width="300" height="106" rx="16" fill="#141922" stroke="#cbd5e1" stroke-opacity="0.1"/>
+  <text x="444" y="434" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">Trial Orders</text>
+  <text x="444" y="472" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="28" font-weight="600">14 / 25</text>
+</svg>

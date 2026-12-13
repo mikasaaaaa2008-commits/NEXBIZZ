@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#0a0c12"/>
+  <circle cx="400" cy="275" r="170" fill="#1e2430"/>
+  <polygon points="315,305 485,305 455,415 345,415" fill="#334155" stroke="#94a3b8" stroke-opacity="0.35"/>
+  <path d="M300 300 Q330 225 400 218 Q470 225 500 300 Z" fill="#e2d9d5"/>
+  <path d="M330 265 Q400 205 470 265" fill="none" stroke="#c9959e" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="400" cy="212" r="12" fill="#d9778b"/>
+  <text x="400" y="510" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="24" font-weight="600">Rose &amp; Pistachio Tres Leches Box</text>
+  <text x="400" y="544" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Sweet Crumbs Bakery · ₹780</text>
+</svg>

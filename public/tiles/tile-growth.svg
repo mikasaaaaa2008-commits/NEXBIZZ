@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#090b10"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#10141c" stroke="#e2e8f0" stroke-opacity="0.14"/>
+  <text x="84" y="102" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">WHAT-IF SIMULATOR &amp; GROWTH</text>
+  <text x="84" y="144" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">Price, Discount &amp; Ad Projections</text>
+  <rect x="84" y="200" width="300" height="288" rx="18" fill="#151b26" stroke="#cbd5e1" stroke-opacity="0.1"/>
+  <text x="112" y="244" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">CURRENT MONTHLY PROFIT</text>
+  <text x="112" y="294" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="36" font-weight="600">₹32,800</text>
+  <text x="112" y="352" fill="#64748b" font-family="system-ui,sans-serif" font-size="16">Baseline price · ₹0 ad boost</text>
+  <rect x="416" y="200" width="300" height="288" rx="18" fill="#1a2230" stroke="#e2e8f0" stroke-opacity="0.22"/>
+  <text x="444" y="244" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="16">SIMULATED ESTIMATE (+8% PRICE)</text>
+  <text x="444" y="294" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="36" font-weight="600">₹41,450</text>
+  <text x="444" y="352" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">Estimate only · Not guaranteed</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#090b10"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#10141c" stroke="#cbd5e1" stroke-opacity="0.14"/>
+  <text x="84" y="102" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" letter-spacing="2">INVENTORY &amp; STOCK CONTROL</text>
+  <text x="84" y="144" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="30" font-weight="600">Auto-Sync Stock &amp; Restock Alerts</text>
+  <rect x="84" y="188" width="632" height="28" rx="14" fill="#1a212d"/>
+  <rect x="84" y="188" width="490" height="28" rx="14" fill="#94a3b8"/>
+  <text x="84" y="250" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18">Total Stock Valuation: ₹48,790 across 6 active SKUs</text>
+  <rect x="84" y="290" width="302" height="194" rx="18" fill="#161b24" stroke="#f59e0b" stroke-opacity="0.35"/>
+  <text x="110" y="335" fill="#fde68a" font-family="system-ui,sans-serif" font-size="15" font-weight="600">LOW STOCK ALERT</text>
+  <text x="110" y="376" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="600">Cardamom Cookies</text>
+  <text x="110" y="416" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17">3 boxes left (Threshold 6)</text>
+  <rect x="414" y="290" width="302" height="194" rx="18" fill="#161b24" stroke="#cbd5e1" stroke-opacity="0.12"/>
+  <text x="440" y="335" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">HEALTHY TURNOVER</text>
+  <text x="440" y="376" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="600">Country Sourdough</text>
+  <text x="440" y="416" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17">22 loaves in active stock</text>
+</svg>
