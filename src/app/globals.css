@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/plus-jakarta-var.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-var.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/fonts/dm-sans-var.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/dm-mono.woff2") format("woff2");
+}
+
+:root {
+  --aurora-color1: rgba(168, 174, 184, 0.14);
+  --aurora-color2: rgba(74, 80, 90, 0.20);
+  --nb-bg: #050608;
+  --nb-fg: #f1f4f9;
+  --nb-muted: #98a2b3;
+  --nb-accent: #dce2ec;
+  --nb-accent-glow: rgba(220, 226, 236, 0.22);
+  --nb-glass-bg: rgba(11, 13, 17, 0.48);
+  --nb-glass-elevated: rgba(16, 19, 25, 0.58);
+  --nb-glass-border: rgba(255, 255, 255, 0.11);
+  --nb-glass-blur: 22px;
+  --nb-font: "Plus Jakarta Sans", "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --nb-display-font: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --nb-mono-font: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes silverSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--nb-bg);
+  color: var(--nb-fg);
+  font-family: var(--nb-font);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .nb-display {
+  font-family: var(--nb-display-font);
+  letter-spacing: -0.028em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--nb-mono-font);
+}
+
+table, td, th, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 12, 16, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(203, 213, 225, 0.42);
+}
+
+/* ==========================================================================
+   NEXBIZ Smoked Glassmorphism & Cursor-Reactive Reflection System
+   ========================================================================== */
+.nb-glass {
+  position: relative;
+  background-color: var(--nb-glass-bg);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.01) 42%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  backdrop-filter: blur(var(--nb-glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--nb-glass-blur)) saturate(145%);
+  border: 1px solid var(--nb-glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+    0 22px 54px -24px rgba(0, 0, 0, 0.85);
+}
+
+.nb-glass-elevated {
+  position: relative;
+  background-color: var(--nb-glass-elevated);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.015) 45%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+  backdrop-filter: blur(calc(var(--nb-glass-blur) + 6px)) saturate(155%);
+  -webkit-backdrop-filter: blur(calc(var(--nb-glass-blur) + 6px)) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 28px 68px -22px rgba(0, 0, 0, 0.90);
+}
+
+.nb-glass-subtle {
+  position: relative;
+  background-color: rgba(12, 14, 18, 0.34);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Cursor-reactive surface and border highlights via CSS variables (--gx, --gy, --go) */
+.nb-reactive {
+  --gx: 50%;
+  --gy: 50%;
+  --go: 0;
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 260ms ease;
+}
+
+.nb-reactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--go);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    260px circle at var(--gx) var(--gy),
+    rgba(226, 234, 245, 0.09),
+    rgba(130, 165, 208, 0.04) 42%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+.nb-reactive::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: var(--go);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    180px circle at var(--gx) var(--gy),
+    rgba(232, 238, 248, 0.42),
+    rgba(148, 178, 214, 0.16) 45%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+}
+
+.nb-reactive > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .nb-reactive::before,
+  .nb-reactive::after {
+    display: none;
+  }
+  .nb-reactive:active {
+    transform: scale(0.99);
+    border-color: rgba(226, 232, 240, 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles for Invoices & Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
