@@ -120,4 +120,4 @@ Visit `http://localhost:3000`.
 
 ## Attribution & Licenses
 - `ClosingTiles` (`src/components/ui/closing-tiles-sphere.tsx`) preserves the original MIT license notice and attribution: `© 2026 Andrii Boichuk · https://aboichuk.com · Code: MIT License · ref ab-fbf82ebd`, adapted for NEXBIZ.
-- `AuroraBackground` (`src/components/ui/aurora-background.tsx`) adapted for NEXBIZ dark graphite/steel-blue/smoky-silver palette.
+- `AuroraBackground` (`src/components/ui/aurora-background.tsx`) adapted for NEXBIZ dark graphite/steel-blue/smoky-silver palette..
